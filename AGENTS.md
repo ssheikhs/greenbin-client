@@ -21,4 +21,4 @@ Next.js 16 App Router · TypeScript · Tailwind v4 · shadcn/ui (`components/ui`
 - Validate forms in the browser and rely on API validation errors (`details`) too.
 - Every list page: search + filters in the URL (`SearchInput`, `SelectFilter`), `UrlPagination`, empty and error states, `loading.tsx` skeleton.
 - Keep components small, use existing shared components before adding new ones. Ask before adding dependencies.
-- Do not add a co-author or AI attribution to commits.
+
