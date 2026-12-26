@@ -1,53 +1,51 @@
-# GreenBin — Smart Waste Collection & Recycling (Client)
+# GreenBin Client
 
-GreenBin lets households and businesses request waste pickups, pay by the actual collected weight, and see how much of their waste was recycled. Admins manage categories, prices, areas and operators; operators schedule, collect and record recycling.
+The web app for GreenBin, a smart waste collection and recycling platform. Customers book pickups, operators collect waste, and admins manage the whole system.
 
-**Live site:** _add your Vercel URL_ · **API:** [greenbin-server](https://github.com/ssheikhs/greenbin-server)
+**Live site:** [greenbin-client.vercel.app](https://greenbin-client.vercel.app)
+**Backend API:** [greenbin-server.vercel.app](https://greenbin-server.vercel.app)
+**Server repo:** [greenbin-server](https://github.com/ssheikhs/greenbin-server)
 
 ## Features
-- Public site: home (hero, live categories, why choose us, how it works, impact stats, awareness, FAQ), services, waste categories with details modal, about, privacy, terms
-- Better Auth: email/password + Google login, customer-only registration, JWT for the Express API
-- Role-based dashboards: Customer (`/dashboard`), Operator (`/operator/dashboard`), Admin (`/admin/dashboard`)
-- 4-step pickup request form with live fee estimate and AI category suggestions
-- Request timeline, cancel rules, Stripe payment with server-side verification and retry
-- Operator scheduling, weight recording, server-calculated final fee, recycling records
-- Admin CRUD for categories, operators, service areas, recycling centers; request approval/assignment
-- Charts with Recharts from MongoDB aggregation, in-app notifications, Cloudinary uploads
-- AI assistant (Groq, Gemini-ready) with streaming answers
-- Loading skeletons, custom 404 / 500 / 401 / 403 pages, dark mode, fully responsive
 
-## Tech
-Next.js 16 · TypeScript · Tailwind CSS v4 · shadcn/ui · Motion · Better Auth · MongoDB · Recharts · sonner
+- Public pages: home, about, services, waste categories, login and register
+- Customer panel: request a pickup, track status, pay the final fee, view payment history and notifications
+- Operator panel: see assigned pickups, schedule them, record actual weight and mark them completed
+- Admin panel: manage requests, categories, areas, recycling centers, users and payments
+- AI assistant: suggests waste categories and answers recycling questions
+- Login with email or Google
 
-## Getting started
-```bash
-npm install
-cp .env.example .env.local   # fill in the values
-npm run dev                  # http://localhost:3000
-```
-Run the API (`greenbin-server`) on port 5000 and seed it (`npm run seed:demo`).
+## Tech Stack
 
-| Variable | Description |
-|---|---|
-| `BETTER_AUTH_URL` | URL of this app (also the JWT issuer) |
-| `BETTER_AUTH_SECRET` | long random string |
-| `MONGODB_URI`, `DB_NAME` | same database as the API |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth (redirect `…/api/auth/callback/google`) |
-| `NEXT_PUBLIC_API_URL` | Express API URL |
+- Next.js 16 (App Router) and React 19
+- Tailwind CSS and shadcn/ui
+- Better Auth for login
+- Stripe Checkout for payments (test mode)
 
-## Demo accounts
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@greenbin.com | Admin@123 |
+## Getting Started
+
+1. Install the packages:
+
+   ```bash
+   npm install
+   ```
+
+2. Create a `.env.local` file and fill in the values shown in `.env.example`. The main ones are `NEXT_PUBLIC_API_URL`, `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `MONGODB_URI`, `DB_NAME`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+
+3. Start the app:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open http://localhost:3000 in your browser.
+
+Make sure the server is running first, because the client reads all its data from the API.
+
+## Demo Accounts
+
+| Role     | Email                 | Password     |
+| -------- | --------------------- | ------------ |
+| Admin    | admin@greenbin.com    | Admin@123    |
 | Operator | operator@greenbin.com | Operator@123 |
 | Customer | customer@greenbin.com | Customer@123 |
-
-Stripe test card: `4242 4242 4242 4242`, any future date, any CVC.
-
-## Project docs
-Planning documents (brief, requirements, journeys, architecture, database, API, acceptance criteria, roadmap, design prompt) are in [`docs/`](docs).
-
-## Photo credits
-
-All photos in `public/images` were taken in Bangladesh and come from Wikimedia Commons. Authors and licences
-(CC BY / CC BY-SA / public domain) are listed in `lib/photo-credits.ts` and on the About page.
