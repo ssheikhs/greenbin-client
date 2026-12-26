@@ -42,7 +42,10 @@ export function ChatPanel({ className }: { className?: string }) {
     setError("")
     setInput("")
     // the welcome message is UI only, the API gets the real conversation
-    const history = [...messages.filter((m) => m !== WELCOME), { role: "user" as const, text: question }].slice(-20)
+    // only the last turns are sent, and long answers are shortened to keep the request small
+    const history = [...messages.filter((m) => m !== WELCOME), { role: "user" as const, text: question }]
+      .slice(-20)
+      .map((m) => (m.role === "model" && m.text.length > 4000 ? { ...m, text: m.text.slice(0, 4000) } : m))
     setMessages((prev) => [...prev, { role: "user", text: question }, { role: "model", text: "" }])
     setLoading(true)
 
@@ -105,7 +108,7 @@ export function ChatPanel({ className }: { className?: string }) {
                   <p className="whitespace-pre-wrap">{m.text}</p>
                 ) : (
                   <div className="space-y-2 [&_a]:text-primary [&_a]:underline [&_li]:ml-4 [&_ol]:list-decimal [&_strong]:font-semibold [&_table]:text-xs [&_td]:border [&_td]:px-2 [&_th]:border [&_th]:px-2 [&_ul]:list-disc">
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.text}</ReactMarkdown>
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.text.replace(/<br\s*\/?>/gi, " ")}</ReactMarkdown>
                   </div>
                 )}
               </div>
